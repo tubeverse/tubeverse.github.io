@@ -45,6 +45,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .bm{position:absolute;left:50%;top:-10%;width:40vw;height:130%;transform-origin:50% 0;background:linear-gradient(#fff3,#fff0 80%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);animation:beam 9s ease-in-out infinite;mix-blend-mode:screen}
 .scene .kick{display:inline-block;background:#071a1fcc;padding:4px 12px;border-radius:999px}
 .cap{padding:0 max(5vw,16px) clamp(48px,8vw,110px);max-width:1240px;width:100%;margin:0 auto}
+.panes{display:flex;gap:10px;left:-6%;width:112%;overflow:visible}
+.pane{flex:1;position:relative;transform:skewX(-9deg);overflow:hidden;border-radius:18px;box-shadow:0 0 0 1px #ffffff1f,0 20px 50px #000a;animation:pf 9s ease-in-out calc(var(--i)*-1.8s) infinite alternate}
+.pane>div{position:absolute;inset:0 -30%;background-size:cover;transform:skewX(9deg);animation:kb 24s ease-in-out calc(var(--i)*-4s) infinite alternate}
+@keyframes pf{from{transform:skewX(-9deg) translateY(-3%)}to{transform:skewX(-9deg) translateY(3%)}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chips a{display:flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border-radius:99px;background:#0b0d12d9;border:1px solid #ffffff22;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;transition:transform .25s,border-color .25s;animation:chipin .6s calc(.4s + var(--n,0)*.1s) both}
+.chips a:hover{transform:translateY(-3px);border-color:var(--c)}
+.chips img{width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 2px var(--c)}
+@keyframes chipin{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:760px){.panes{flex-direction:column;left:0;width:100%;gap:8px}.pane{transform:none;animation:none;border-radius:0}}
 .cap p{font-size:clamp(17px,1.6vw,20px);color:var(--ink);margin:18px 0 24px;text-shadow:0 2px 14px #000a}
 .kick{font-weight:700;color:var(--sun);font-size:15px;margin-bottom:10px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
@@ -90,15 +100,16 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;background:#0
 .feat .ft{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(#0000,#000d);font-weight:700;font-size:15px;line-height:1.3}
 .feat .ft small{display:block;color:var(--sun);font-weight:600;margin-bottom:4px}
 .strip{margin-top:26px;overflow:hidden;mask-image:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000);-webkit-mask-image:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000)}
-.track{display:flex;gap:14px;width:max-content;animation:slide var(--d,40s) linear infinite}
+.track{display:flex;align-items:stretch;gap:16px;padding:10px 0 14px;width:max-content;animation:slide var(--d,40s) linear infinite}
 .strip:hover .track,.strip:focus-within .track{animation-play-state:paused}
-.sh{flex:none;width:156px;border:0;padding:0;background:none;color:var(--ink);cursor:pointer;text-align:left;font:inherit}
-.sh>span:first-child{display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;position:relative;box-shadow:0 10px 24px #0008}
+.sh{flex:none;width:166px;border:1px solid #ffffff26;padding:6px 6px 0;border-radius:18px;background:#0b0d12;overflow:hidden;box-shadow:0 12px 28px #000a;transition:transform .3s,border-color .3s;color:var(--ink);cursor:pointer;text-align:left;font:inherit}
+.sh>span:first-child{display:block;aspect-ratio:9/16;border-radius:13px;overflow:hidden;background:#000;position:relative;box-shadow:0 10px 24px #0008}
 .sh img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
 .sh:hover img{transform:scale(1.08)}
-.sh .tx{display:block;margin-top:8px;padding:8px 10px;border-radius:12px;background:#000c;box-shadow:0 6px 16px #0006}
-.sh b{display:block;font:600 13px/1.4 Inter,"Hind Siliguri",sans-serif;min-height:4.2em}
-.sh b:lang(bn),.sh .bn{font-family:"Hind Siliguri",Inter,sans-serif;line-height:1.5;min-height:4.5em}
+.sh .tx{display:block;padding:10px 6px 12px;background:none;overflow-wrap:anywhere}
+.sh:hover{transform:translateY(-6px);border-color:var(--sun)}
+.sh b{display:block;font:600 13px/1.4 Inter,"Hind Siliguri",sans-serif;color:#fff}
+.sh b:lang(bn){font-family:"Hind Siliguri",Inter,sans-serif;line-height:1.5}
 .sh em{display:block;margin-top:4px;font-style:normal;font-size:13px;font-weight:600;color:var(--sun)}
 .sh>span:first-child::after{content:"";position:absolute;right:8px;top:8px;border-left:11px solid #fff;border-block:7px solid transparent;filter:drop-shadow(0 1px 2px #000)}
 @keyframes slide{to{transform:translateX(-50%)}}
@@ -131,7 +142,7 @@ dialog .bar{display:flex;gap:10px;align-items:center;justify-content:space-betwe
 dialog .bar a{color:var(--sun);font-weight:700}
 dialog .x{min-height:44px;padding:0 18px;font:700 15px Inter,sans-serif;background:var(--hot)}
 @media(max-width:820px){.cg{grid-template-columns:minmax(0,1fr)}.feat{justify-self:start;max-width:100%}.feat.v{max-width:220px}}
-@media(prefers-reduced-motion:reduce){.kb,.fx i,.fl,.bm{animation:none}.fx i{opacity:.8}.fl{opacity:0}
+@media(prefers-reduced-motion:reduce){.pane,.pane>div,.chips a,.kb,.fx i,.fl,.bm{animation:none}.fx i{opacity:.8}.fl{opacity:0}
 .track,.feat,.feat .pl i,.fog,.fog2,.flick,.glow,.bump,.road,.wave,.sway,.spin,.rise,.rise2,.tw{animation:none}.strip{overflow-x:auto}}
 @media(max-width:820px){.about .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}nav div{display:none}}
 @media(prefers-reduced-motion:reduce){.marq span{animation:none}.scene svg.l{transform:none!important}}
@@ -140,33 +151,23 @@ dialog .x{min-height:44px;padding:0 18px;font:700 15px Inter,sans-serif;backgrou
 <body>
 <nav><a class="logo" href="#top">TUBE<b>VERSE</b></a><div><a href="#ch">Channels</a><a href="#about">About</a><a href="#contact">Work with me</a></div></nav>
 
-<!-- HERO: night city, layered -->
-<section class="scene" id="top">
-  <svg class="l" data-s=".05" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs><linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071a1f"/><stop offset="1" stop-color="#7a2a2a"/></linearGradient></defs>
-    <rect width="1600" height="1000" fill="url(#n)"/>
-    <circle cx="1180" cy="260" r="120" fill="#f6ead7"/><circle cx="1150" cy="240" r="120" fill="#0d2a30" opacity=".18"/>
-    <g fill="#f6ead7" opacity=".7"><circle cx="200" cy="120" r="2"/><circle cx="420" cy="80" r="1.6"/><circle cx="640" cy="160" r="2"/><circle cx="880" cy="70" r="1.4"/><circle cx="1400" cy="140" r="2"/><circle cx="1500" cy="320" r="1.5"/><circle cx="90" cy="300" r="1.5"/></g>
-  </svg>
-  <svg class="l" data-s=".15" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <g fill="#3c1f27"><rect x="0" y="520" width="120" height="480"/><rect x="130" y="460" width="90" height="540"/><rect x="240" y="560" width="140" height="440"/><rect x="980" y="480" width="110" height="520"/><rect x="1100" y="420" width="80" height="580"/><rect x="1200" y="540" width="150" height="460"/><rect x="1360" y="470" width="120" height="530"/><rect x="1490" y="560" width="110" height="440"/></g>
-  </svg>
-  <svg class="l" data-s=".3" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <g fill="#1a1016"><rect x="40" y="600" width="160" height="400"/><rect x="210" y="520" width="100" height="480"/><rect x="330" y="640" width="180" height="360"/><rect x="1060" y="580" width="150" height="420"/><rect x="1230" y="500" width="110" height="500"/><rect x="1360" y="620" width="240" height="380"/></g>
-    <g fill="#ffc145"><rect x="230" y="550" width="12" height="16"/><rect x="262" y="550" width="12" height="16"/><rect x="230" y="590" width="12" height="16"/><rect x="280" y="630" width="12" height="16"/><rect x="1250" y="530" width="12" height="16"/><rect x="1290" y="570" width="12" height="16"/><rect x="1250" y="610" width="12" height="16"/><rect x="1100" y="620" width="12" height="16"/><rect x="380" y="680" width="12" height="16"/></g>
-    <g fill="#ff4d3d"><rect x="1400" y="660" width="12" height="16"/><rect x="90" y="650" width="12" height="16"/></g>
-  </svg>
-  <svg class="l" data-s=".5" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <path d="M0 860 C400 820 1200 820 1600 860 V1000 H0z" fill="#0a0709"/>
-    <g stroke-linecap="round" stroke-width="5"><path d="M120 900h260" stroke="#ff4d3d"/><path d="M520 884h180" stroke="#ffc145"/><path d="M900 890h300" stroke="#ff4d3d"/><path d="M1300 900h160" stroke="#ffc145"/></g>
-    <g fill="#0a0709"><path d="M640 1000c8-140 18-230 40-320l14 3c-20 90-30 180-36 317z"/><path d="M680 680c-60-26-120-14-150 14 48-8 96 0 144 20zM680 680c-12-56-58-90-110-94 40 22 70 56 88 100zM684 678c44-42 104-48 150-28-50 0-94 16-134 46zM684 682c58-10 110 12 136 50-42-26-88-38-132-38z"/>
-    <path d="M960 1000c-6-100-14-170-34-250l14-3c22 80 30 152 36 253z"/><path d="M930 750c-50-20-100-8-126 16 42-8 84 0 122 16zM934 746c38-34 88-38 122-22-40 0-76 12-110 34z"/></g>
-  </svg>
+<!-- HERO: all five channels in one collage -->
+<section class="scene hero" id="top">
+  <div class="l panes" data-s=".1" aria-hidden="true">
+    <div class="pane" style="--i:0"><div style="background-image:url('rahasyaraat.jpg');background-position:22% 40%"></div></div>
+    <div class="pane" style="--i:1"><div style="background-image:url('memeloot.jpg');background-position:26% 50%"></div></div>
+    <div class="pane" style="--i:2"><div style="background-image:url('sketchtalesusa.jpg');background-position:18% 40%"></div></div>
+    <div class="pane" style="--i:3"><div style="background-image:url('talecorner.jpg');background-position:14% 45%"></div></div>
+    <div class="pane" style="--i:4"><div style="background-image:url('cozycuties.jpg');background-position:84% 50%"></div></div>
+  </div>
+  <div class="tint" style="background:radial-gradient(ellipse 70% 75% at 35% 62%,#071a1ff2 0%,#071a1fc0 45%,#071a1f40 80%),linear-gradient(#071a1f99,#0000 25%,#0000 70%,#071a1f)"></div>
+  <div class="fx" id="herofx"></div>
   <div class="cap">
     <div class="kick">Five channels · one home</div>
     <h1>Horror. Memes.<br>Stories. Dance.</h1>
     <p>Bangla ghost stories, gaming fails, stick-figure tales, twist endings and cute dances. Five YouTube channels, one place. Scroll down and pick yours.</p>
     <div class="btns"><a class="btn" href="#ch">Watch the channels</a><a class="btn ghost" href="#contact">Work with me</a></div>
+    <div class="chips"><a href="#c0" style="--c:#ff3b3b"><img src="av-rahasyaraat.jpg" alt="">Rahasya Raat</a><a href="#c1" style="--c:#ffc72c"><img src="av-memeloot.jpg" alt="">MemeLoot</a><a href="#c2" style="--c:#4da3ff"><img src="av-sketchtalesusa.jpg" alt="">Sketch Tales USA</a><a href="#c3" style="--c:#e8b04a"><img src="av-talecorner.jpg" alt="">The Tale Corner</a><a href="#c4" style="--c:#ff5fae"><img src="av-cozycuties.jpg" alt="">Cozy Cuties</a></div>
   </div>
 </section>
 
@@ -267,8 +268,10 @@ const fx=k=>({
  tale:`${parts(34,'<b style="display:block;width:6px;height:6px;border-radius:50%;background:#ffcf5a;box-shadow:0 0 14px 4px #ffb300aa"></b>','upw',10,20)}${parts(16,'<b style="display:block;width:3px;height:3px;border-radius:50%;background:#fff3c4"></b>','tw2',2,5,0,70)}`,
  cozy:`${parts(14,svgI(30,HEART,'#ff3f9a'),'upw',10,18)}${parts(10,svgI(26,HEART,'#c9a7ff'),'upw',11,19)}${parts(12,svgI(22,STAR,'#ffe66b'),'upw',9,17)}${parts(18,svgI(14,STAR,'#fff'),'tw2',2,4,0,100)}`
 })[k]||'';
+{const h=document.getElementById('herofx');if(h)h.innerHTML=`${parts(5,svgI(34,BAT,'#05060c'),'upw',12,20)}${parts(6,svgI(36,PAD,'#7b4dff'),'upw',12,20)}${parts(8,svgI(24,HEART,'#ff3f9a'),'upw',10,18)}${parts(14,'<b style="display:block;width:6px;height:6px;border-radius:50%;background:#ffcf5a;box-shadow:0 0 14px 4px #ffb300aa"></b>','upw',10,20)}${parts(24,svgI(12,STAR,'#fff'),'tw2',2,5,0,100)}`;
+document.querySelectorAll('.chips a').forEach((a,i)=>a.style.setProperty('--n',i))}
 const shortCard=(v,dup)=>`<button class="sh" title="${esc(v[1])}" data-id="${esc(v[0])}" data-v="1"${dup?' tabindex="-1" aria-hidden="true"':''}><span><img loading="lazy" ${fb} src="${th(v[0],0)}" alt=""></span><span class="tx"><b${/[\u0980-\u09FF]/.test(v[1])?' lang="bn"':''}>${esc(v[1])}</b><em>${esc(v[2])} views</em></span></button>`;
-document.getElementById('ch').innerHTML=channels.map(c=>{const m=media[c.name],f=m.f;return `<section class="scene">
+document.getElementById('ch').innerHTML=channels.map((c,i)=>{const m=media[c.name],f=m.f;return `<section class="scene" id="c${i}">
   <div class="l bgw" data-s=".12"><div class="kb" style="background-image:url('${esc(c.bg)}')"></div></div><div class="tint" style="background:linear-gradient(90deg,${c.tint} 0%,${c.tint.slice(0,7)}88 50%,#0000 80%),linear-gradient(#0000 40%,#000b)"></div><div class="fx">${fx(c.fx)}</div>
   <div class="cap" style="background:linear-gradient(#0000,#000b 45%);padding-top:120px">
     <div class="cg"><div>
