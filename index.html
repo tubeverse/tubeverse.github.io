@@ -27,7 +27,22 @@ nav div a{text-decoration:none;font-weight:600;color:var(--mute)}
 nav div a:hover{color:var(--sun)}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .scene{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;isolation:isolate}
-.scene svg.l{position:absolute;left:0;top:-20%;width:100%;height:140%;z-index:-1;will-change:transform}
+.scene .l{position:absolute;left:0;top:-20%;width:100%;height:140%;z-index:-1;will-change:transform}
+.bgw{overflow:hidden}.kb{position:absolute;inset:0;background-size:cover;background-position:center;animation:kb 28s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.14) translate(-2%,-1%)}}
+.tint{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.fx{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.fx i{position:absolute;display:block;left:var(--x);top:var(--y);animation:var(--a) var(--t) var(--d) infinite;opacity:0}
+@keyframes up{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-70vh) scale(1);opacity:0}}
+@keyframes upw{0%{transform:translate(0,0) rotate(-10deg);opacity:0}15%{opacity:.95}50%{transform:translate(30px,-35vh) rotate(10deg)}100%{transform:translate(-20px,-70vh) rotate(-10deg);opacity:0}}
+@keyframes tw2{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+@keyframes fly{0%{transform:translateX(-20vw) translateY(0);opacity:1}50%{transform:translateX(60vw) translateY(-6vh)}100%{transform:translateX(130vw) translateY(4vh);opacity:1}}
+@keyframes fogx{0%{transform:translateX(-30%);opacity:0}20%,80%{opacity:var(--o,.35)}100%{transform:translateX(30%);opacity:0}}
+@keyframes flash{0%,93%,100%{opacity:0}94%{opacity:.55}95%{opacity:.05}96%{opacity:.35}}
+@keyframes beam{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(18deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg);opacity:.95}50%{transform:translateY(-26px) rotate(6deg);opacity:.95}}
+.fl{position:absolute;inset:0;background:#cfe0ff;animation:flash 9s infinite}
+.bm{position:absolute;left:50%;top:-10%;width:40vw;height:130%;transform-origin:50% 0;background:linear-gradient(#fff3,#fff0 80%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);animation:beam 9s ease-in-out infinite;mix-blend-mode:screen}
 .scene .kick{display:inline-block;background:#071a1fcc;padding:4px 12px;border-radius:999px}
 .cap{padding:0 max(5vw,16px) clamp(48px,8vw,110px);max-width:1240px;width:100%;margin:0 auto}
 .cap p{font-size:clamp(17px,1.6vw,20px);color:var(--ink);margin:18px 0 24px;text-shadow:0 2px 14px #000a}
@@ -77,13 +92,15 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;background:#0
 .strip{margin-top:26px;overflow:hidden;mask-image:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000);-webkit-mask-image:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000)}
 .track{display:flex;gap:14px;width:max-content;animation:slide var(--d,40s) linear infinite}
 .strip:hover .track,.strip:focus-within .track{animation-play-state:paused}
-.sh{flex:none;width:136px;border:0;padding:0;background:none;color:var(--ink);cursor:pointer;text-align:left;font:inherit}
-.sh span{display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;position:relative;box-shadow:0 10px 24px #0008}
+.sh{flex:none;width:156px;border:0;padding:0;background:none;color:var(--ink);cursor:pointer;text-align:left;font:inherit}
+.sh>span:first-child{display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;position:relative;box-shadow:0 10px 24px #0008}
 .sh img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
 .sh:hover img{transform:scale(1.08)}
-.sh b{display:block;font-size:13px;line-height:1.25;margin-top:8px;max-height:3.75em;overflow:hidden}
-.sh em{font-style:normal;font-size:13px;color:var(--sun)}
-.sh span::after{content:"";position:absolute;right:8px;top:8px;border-left:11px solid #fff;border-block:7px solid transparent;filter:drop-shadow(0 1px 2px #000)}
+.sh .tx{display:block;margin-top:8px;padding:8px 10px;border-radius:12px;background:#000c;box-shadow:0 6px 16px #0006}
+.sh b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font:600 13px/1.4 Inter,"Hind Siliguri",sans-serif;min-height:4.2em}
+.sh b:lang(bn),.sh .bn{font-family:"Hind Siliguri",Inter,sans-serif;line-height:1.5;min-height:4.5em}
+.sh em{display:block;margin-top:4px;font-style:normal;font-size:13px;font-weight:600;color:var(--sun)}
+.sh>span:first-child::after{content:"";position:absolute;right:8px;top:8px;border-left:11px solid #fff;border-block:7px solid transparent;filter:drop-shadow(0 1px 2px #000)}
 @keyframes slide{to{transform:translateX(-50%)}}
 @keyframes bob{50%{transform:translateY(-10px)}}
 @keyframes ping{70%{box-shadow:0 0 0 22px #ff4d3d00}100%{box-shadow:0 0 0 0 #ff4d3d00}}
@@ -114,7 +131,8 @@ dialog .bar{display:flex;gap:10px;align-items:center;justify-content:space-betwe
 dialog .bar a{color:var(--sun);font-weight:700}
 dialog .x{min-height:44px;padding:0 18px;font:700 15px Inter,sans-serif;background:var(--hot)}
 @media(max-width:820px){.cg{grid-template-columns:minmax(0,1fr)}.feat{justify-self:start;max-width:100%}.feat.v{max-width:220px}}
-@media(prefers-reduced-motion:reduce){.track,.feat,.feat .pl i,.fog,.fog2,.flick,.glow,.bump,.road,.wave,.sway,.spin,.rise,.rise2,.tw{animation:none}.strip{overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){.kb,.fx i,.fl,.bm{animation:none}.fx i{opacity:.8}.fl{opacity:0}
+.track,.feat,.feat .pl i,.fog,.fog2,.flick,.glow,.bump,.road,.wave,.sway,.spin,.rise,.rise2,.tw{animation:none}.strip{overflow-x:auto}}
 @media(max-width:820px){.about .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}nav div{display:none}}
 @media(prefers-reduced-motion:reduce){.marq span{animation:none}.scene svg.l{transform:none!important}}
 </style>
@@ -200,46 +218,21 @@ const names={youtube:'YouTube',facebook:'Facebook',instagram:'Instagram',tiktok:
 const V='viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"';
 // Each channel = one full-screen scene. Add Facebook, Instagram or TikTok links in "links" and their icons appear.
 const channels=[
- {name:'Rahasya Raat',bn:'রহস্য রাত',handle:'@RahasyaRaatBangla',kick:'Chapter 1 · বাংলা ভূতের গল্প · Bangla horror',
+ {name:'Rahasya Raat',bg:'rahasyaraat.jpg',fx:'horror',tint:'#050a1acc',bn:'রহস্য রাত',handle:'@RahasyaRaatBangla',kick:'Chapter 1 · বাংলা ভূতের গল্প · Bangla horror',
   text:'বাংলা ভূতের গল্প, রহস্য আর হরর অ্যানিমেশন। নীলা, সজীব আর বল্টুর সঙ্গে চলুন কুয়াশায় ঢাকা নিশিন্দাপুর গ্রামে। ছোটদের জন্য নয়।',
-  links:{youtube:'https://www.youtube.com/@RahasyaRaatBangla'},
-  layers:[
-   `<defs><linearGradient id="rr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050d12"/><stop offset="1" stop-color="#1d3b3f"/></linearGradient></defs><rect width="1600" height="1000" fill="url(#rr)"/><circle cx="1220" cy="250" r="140" fill="#e9f0dc"/><circle class="a glow" cx="1220" cy="250" r="190" fill="#e9f0dc" opacity=".08"/><g class="tw" fill="#e9f0dc" opacity=".6"><circle cx="200" cy="120" r="2"/><circle cx="480" cy="70" r="1.6"/><circle cx="760" cy="150" r="2"/><circle cx="960" cy="60" r="1.5"/></g>`,
-   `<path d="M0 640q200-60 380-10t360-20 420 10 440-30v410H0z" fill="#10242a"/><g fill="#0a171b"><path d="M150 640V470l90-70 90 70v170z"/><rect x="220" y="560" width="40" height="80" fill="#e8b04a" opacity=".85"/><path d="M1240 650V520l70-55 70 55v130z"/></g><g fill="#0a171b"><path d="M1460 660c-4-120-2-200 10-270l10 2c-10 70-12 150-8 268z"/><path d="M1470 400c-40-40-90-40-120-20 40 0 80 10 116 30zM1474 398c30-40 80-50 120-34-40 4-80 14-114 40zM1470 404c0-50 20-80 56-96-24 24-40 56-46 96z"/></g><rect class="fog" y="600" x="-100" width="1800" height="90" fill="#9fb5ad" opacity=".14"/>`,
-   `<path d="M0 800q800-60 1600 0v200H0z" fill="#060e11"/><g transform="translate(620 690)"><ellipse cx="170" cy="40" rx="170" ry="44" fill="#1a1f1e"/><path d="M0 40v150q170 50 340 0V40q-170 50-340 0z" fill="#3a3f3a"/><g stroke="#262a27" stroke-width="5"><path d="M0 90q170 50 340 0M0 140q170 50 340 0M90 60v170M250 60v170"/></g><ellipse cx="170" cy="40" rx="140" ry="30" fill="#020405"/><path d="M20 40V-80h20v120M300 40V-80h20v120M10-90h320v-20H10z" fill="#2a1f18"/><path d="M170-90v90" stroke="#4a3a2a" stroke-width="4"/></g><g transform="translate(1110 760)"><path d="M0 0h22v40H0z" fill="#2a1f18"/><path d="M-20 40h62l-8 60H-12z" fill="#3a2a1a"/><g class="flick"><circle cx="11" cy="70" r="18" fill="#ffb347"/><circle cx="11" cy="70" r="70" fill="#ffb347" opacity=".14"/></g></g><g class="fog2" fill="#e9f0dc" opacity=".22"><ellipse cx="400" cy="860" rx="380" ry="26"/><ellipse cx="1200" cy="880" rx="420" ry="24"/></g>`
-  ]},
- {name:'MemeLoot',handle:'@MemeLoot-69',kick:'Chapter 2 · Gaming memes, fails and GTA 6 clips',
+  links:{youtube:'https://www.youtube.com/@RahasyaRaatBangla'}},
+ {name:'MemeLoot',bg:'memeloot.jpg',fx:'game',tint:'#14123acc',handle:'@MemeLoot-69',kick:'Chapter 2 · Gaming memes, fails and GTA 6 clips',
   text:'The funniest gaming memes, fails and viral clips: GTA 6 WTF moments, streamer chaos and total noob moments. New clips and Shorts every day.',
-  links:{youtube:'https://www.youtube.com/@MemeLoot-69'},
-  layers:[
-   `<defs><linearGradient id="g6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d3d"/><stop offset="1" stop-color="#ffc145"/></linearGradient></defs><rect width="1600" height="1000" fill="url(#g6)"/><circle cx="800" cy="560" r="230" fill="#fff1c9"/><g fill="#ff4d3d" opacity=".55"><rect x="560" y="520" width="480" height="18"/><rect x="580" y="580" width="440" height="14"/></g>`,
-   `<g fill="#9a2f2a"><rect x="0" y="560" width="160" height="200"/><rect x="170" y="500" width="90" height="260"/><rect x="1300" y="520" width="120" height="240"/><rect x="1430" y="580" width="170" height="180"/></g><path d="M0 740h1600v260H0z" fill="#1f6f7d"/><g transform="translate(1180 230) rotate(8)"><g class="a sway"><rect width="250" height="150" rx="30" fill="#071a1f"/><circle cx="60" cy="75" r="26" fill="#ff4d3d"/><circle cx="190" cy="60" r="13" fill="#ffc145"/><circle cx="215" cy="85" r="13" fill="#4fc1c6"/><circle cx="165" cy="85" r="13" fill="#4fc1c6"/><circle cx="190" cy="110" r="13" fill="#ffc145"/></g></g>`,
-   `<path d="M560 1000L780 740h40l220 260z" fill="#0a0709"/><path class="road" d="M800 740v260" stroke="#ffc145" stroke-width="8"/><g fill="#0a0709"><path d="M260 1000c8-150 18-250 42-340l14 3c-22 92-32 190-38 337z"/><path d="M300 660c-60-26-120-14-150 14 48-8 96 0 144 20zM304 658c44-42 104-48 150-28-50 0-94 16-134 46zM300 660c-12-56-58-90-110-94 40 22 70 56 88 100z"/><path d="M1320 1000c-8-150-18-250-42-340l-14 3c22 92 32 190 38 337z"/><path d="M1280 660c60-26 120-14 150 14-48-8-96 0-144 20zM1276 658c-44-42-104-48-150-28 50 0 94 16 134 46z"/></g><g transform="translate(700 860)"><g class="bump"><rect width="200" height="70" rx="18" fill="#ff4d3d"/><rect x="30" y="-36" width="140" height="50" rx="14" fill="#c7322a"/><rect x="44" y="-28" width="112" height="30" rx="8" fill="#4fc1c6" opacity=".8"/><circle cx="44" cy="70" r="22" fill="#0a0709"/><circle cx="156" cy="70" r="22" fill="#0a0709"/><rect x="8" y="20" width="26" height="14" rx="5" fill="#ffc145"/><rect x="166" y="20" width="26" height="14" rx="5" fill="#ffc145"/></g></g>`
-  ]},
- {name:'Sketch Tales USA',handle:'@SketchTalesUSA',kick:'Chapter 3 · Stick-figure stories from America',
+  links:{youtube:'https://www.youtube.com/@MemeLoot-69'}},
+ {name:'Sketch Tales USA',bg:'sketchtalesusa.jpg',fx:'sketch',tint:'#0a1030cc',handle:'@SketchTalesUSA',kick:'Chapter 3 · Stick-figure stories from America',
   text:'Original stick-figure animated stories from the USA. Short, funny and surprising tales, with a new story every day.',
-  links:{youtube:'https://www.youtube.com/@SketchTalesUSA'},
-  layers:[
-   `<defs><linearGradient id="g7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2a3a"/><stop offset="1" stop-color="#4fc1c6"/></linearGradient></defs><rect width="1600" height="1000" fill="url(#g7)"/><g class="tw" fill="#f6ead7"><circle cx="300" cy="140" r="2.5"/><circle cx="520" cy="90" r="2"/><circle cx="1100" cy="120" r="2.5"/><circle cx="1380" cy="200" r="2"/><circle cx="760" cy="60" r="2"/></g>`,
-   `<path d="M0 640l260-200 200 140 240-260 260 220 200-120 220 160 220-100v580H0z" fill="#b5543a"/><path d="M640 320l60 52-40 0z" fill="#f6ead7" opacity=".6"/>`,
-   `<path d="M0 760q800-80 1600 0v240H0z" fill="#e08a4a"/><path d="M640 1000l140-250h40l140 250z" fill="#2a1a16"/><path d="M800 780v30M800 850v50M800 940v60" stroke="#f6ead7" stroke-width="7"/><g transform="translate(1200 640)"><rect x="0" y="0" width="14" height="200" fill="#2a1a16"/><rect x="-90" y="-10" width="200" height="110" rx="8" fill="#f6ead7"/><text x="10" y="64" font-family="Anton,sans-serif" font-size="56" fill="#b5543a" text-anchor="middle">USA</text></g><g fill="none" stroke="#2a1a16" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" transform="translate(1000 700)"><circle cx="0" cy="0" r="30" fill="#f6ead7"/><path d="M0 30v110M0 60l-50 40M0 140l-40 80M0 140l40 80"/><g transform="translate(0 60)"><g class="wave"><path d="M0 0l55-20"/><path d="M55-20l20-30" stroke="#ff4d3d"/></g></g></g><g fill="#2a5a3a"><path d="M280 1000V780q0-30 26-30t26 30v220z"/><path d="M280 860h-40v-60q0-18 14-18t14 18v40h12zM332 840h40v-60q0-18-14-18t-14 18v40h-12z"/></g>`
-  ]},
- {name:'The Tale Corner',handle:'@TaleCornerOfficial',kick:'Chapter 4 · Stories with a twist',
+  links:{youtube:'https://www.youtube.com/@SketchTalesUSA'}},
+ {name:'The Tale Corner',bg:'talecorner.jpg',fx:'tale',tint:'#0d0904cc',handle:'@TaleCornerOfficial',kick:'Chapter 4 · Stories with a twist',
   text:'Where every story has a twist. Romantic, funny, thriller and suspense stories, told one tale at a time.',
-  links:{youtube:'https://www.youtube.com/@TaleCornerOfficial'},
-  layers:[
-   `<rect width="1600" height="1000" fill="#2a1418"/><g transform="translate(980 140)"><rect width="440" height="520" rx="16" fill="#0d2a3a"/><circle cx="300" cy="140" r="70" fill="#f6ead7"/><path d="M0 260h440M220 0v520" stroke="#2a1418" stroke-width="18"/><rect width="440" height="520" rx="16" fill="none" stroke="#5a2c26" stroke-width="22"/></g>`,
-   `<circle class="a glow" cx="380" cy="460" r="360" fill="#ffc145" opacity=".22"/><g transform="translate(330 220)"><path d="M-80 160h160L40 0h-80z" fill="#ff4d3d"/><rect x="-6" y="160" width="12" height="300" fill="#5a2c26"/><rect x="-70" y="456" width="140" height="20" rx="8" fill="#5a2c26"/></g>`,
-   `<rect x="0" y="840" width="1600" height="160" fill="#5a2c26"/><g transform="translate(560 690)"><path d="M0 150q170-60 340 0V10Q170-50 0 10z" fill="#f6ead7"/><path d="M340 150q170-60 340 0V10Q510-50 340 10z" fill="#efe0c4"/><path d="M340 10v140" stroke="#c9b48e" stroke-width="5"/><g stroke="#c9b48e" stroke-width="6" stroke-linecap="round"><path d="M50 50h230M50 80h200M50 110h220M400 50h230M400 80h180M400 110h210"/></g></g><g transform="translate(300 760)"><rect width="110" height="80" rx="10" fill="#f6ead7"/><path d="M110 20q40 0 40 26t-40 26" fill="none" stroke="#f6ead7" stroke-width="14"/><path class="rise" d="M30-10q-14-30 6-50" stroke="#f6ead7" stroke-width="5" fill="none"/><path class="rise2" d="M70-10q-14-30 6-50" stroke="#f6ead7" stroke-width="5" fill="none"/></g>`
-  ]},
- {name:'Cozy Cuties Dance',handle:'@cozycutiesdance',kick:'Chapter 5 · Cute dance shorts',
+  links:{youtube:'https://www.youtube.com/@TaleCornerOfficial'}},
+ {name:'Cozy Cuties Dance',bg:'cozycuties.jpg',fx:'cozy',tint:'#4a0f2ecc',handle:'@cozycutiesdance',kick:'Chapter 5 · Cute dance shorts',
   text:'Cozy fits, cute dances. A new dance and a new look every day, from K-pop to Bollywood moves.',
-  links:{youtube:'https://www.youtube.com/@cozycutiesdance'},
-  layers:[
-   `<defs><linearGradient id="cz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a1638"/><stop offset="1" stop-color="#ff7aa8"/></linearGradient></defs><rect width="1600" height="1000" fill="url(#cz)"/><g fill="#ffd1e1" opacity=".18"><path d="M300 0l120 0 180 820H0z"/><path d="M1180 0l120 0 300 820h-520z"/></g>`,
-   `<g transform="translate(1180 150)"><path d="M0-150v80" stroke="#ffd1e1" stroke-width="4"/><circle r="80" fill="#ffd1e1"/><g class="a spin" fill="#ff7aa8" opacity=".55"><rect x="-60" y="-50" width="30" height="30"/><rect x="-20" y="-70" width="30" height="30"/><rect x="20" y="-40" width="30" height="30"/><rect x="-40" y="-10" width="30" height="30"/><rect x="10" y="10" width="30" height="30"/><rect x="-70" y="20" width="30" height="20"/></g></g><g class="bump" fill="#ffc145"><path d="M240 260v120a30 24 0 1 1-14-20V300l90-20v100a30 24 0 1 1-14-20v-74l-62 14z"/><path d="M1420 520v90a24 20 0 1 1-12-17V520z"/></g>`,
-   `<path d="M0 820h1600v180H0z" fill="#3a0d24"/><ellipse cx="800" cy="830" rx="520" ry="40" fill="#ff7aa8" opacity=".45"/><g transform="translate(740 470)"><g class="a sway"><circle cx="60" cy="40" r="52" fill="#ffd9c2"/><path d="M8 40q0-70 52-70t52 70q-10-40-52-44-42 4-52 44z" fill="#3a1a12"/><circle cx="20" cy="-16" r="26" fill="#3a1a12"/><circle cx="100" cy="-16" r="26" fill="#3a1a12"/><path d="M10 110q50-30 100 0l20 150H-10z" fill="#ffd1e1"/><path d="M10 120l-70-80M110 120l60-90" stroke="#ffd9c2" stroke-width="20" stroke-linecap="round"/><path d="M20 260l-20 100M100 260l30 100" stroke="#ffd9c2" stroke-width="22" stroke-linecap="round"/><path d="M-14 360h34M118 360h34" stroke="#ff4d3d" stroke-width="20" stroke-linecap="round"/><circle cx="42" cy="42" r="5" fill="#3a1a12"/><circle cx="78" cy="42" r="5" fill="#3a1a12"/><path d="M48 62q12 10 24 0" stroke="#3a1a12" stroke-width="4" fill="none"/></g></g>`
-  ]}
+  links:{youtube:'https://www.youtube.com/@cozycutiesdance'}}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sp=['.05','.18','.36'];
@@ -259,9 +252,24 @@ const media={
 const th=(id,long)=>`https://i.ytimg.com/vi/${id}/${long?'hq720':'oar2'}.jpg`;
 window.nx=i=>{const o=['oar2','oardefault','hqdefault'],m=i.src.match(/\/([a-z0-9]+)\.jpg$/),k=o.indexOf(m&&m[1]);const n=k<0||k>=o.length-1?null:o[k+1];if(m[1]==='hq720')i.src=i.src.replace('/hq720.jpg','/hqdefault.jpg');else if(n)i.src=i.src.replace(`/${m[1]}.jpg`,`/${n}.jpg`);else i.onerror=null};
 const fb=`onerror="nx(this)"`;
-const shortCard=(v,dup)=>`<button class="sh" data-id="${esc(v[0])}" data-v="1"${dup?' tabindex="-1" aria-hidden="true"':''}><span><img loading="lazy" ${fb} src="${th(v[0],0)}" alt=""></span><b>${esc(v[1])}</b><em>${esc(v[2])} views</em></button>`;
+// Moving effects on top of each banner, themed per channel.
+const R=(a,b)=>a+Math.random()*(b-a);
+const parts=(n,html,anim,t1,t2,y1=80,y2=105)=>Array.from({length:n},()=>`<i style="--x:${R(0,100).toFixed(1)}%;--y:${R(y1,y2).toFixed(1)}%;--a:${anim};--t:${R(t1,t2).toFixed(1)}s;--d:-${R(0,t2).toFixed(1)}s">${html}</i>`).join('');
+const svgI=(w,path,fill)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24"><path d="${path}" fill="${fill}"/></svg>`;
+const HEART='M12 21s-7-4.4-9.5-8.6C.6 9 2.4 5 6 5c2 0 3.3 1.1 4 2.2C10.7 6.1 12 5 14 5c3.6 0 5.4 4 3.5 7.4C17 16.6 12 21 12 21z';
+const STAR='M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z';
+const BAT='M12 9c1-2 2-3 3-3-.3 1 .2 2 1 2.4C17.5 7 19.5 6.5 22 7c-2 .8-3 2.5-3.3 4.5-1-.8-2.3-1-3.4-.4L12 15l-3.3-3.9c-1.1-.6-2.4-.4-3.4.4C5 9.5 4 7.8 2 7c2.5-.5 4.5 0 6 1.4.8-.4 1.3-1.4 1-2.4 1 0 2 1 3 3z';
+const PAD='M7 8h10a5 5 0 0 1 4.9 6l-.6 3a2.5 2.5 0 0 1-4.4 1L15 16H9l-1.9 2a2.5 2.5 0 0 1-4.4-1l-.6-3A5 5 0 0 1 7 8zm0 3v1.2H5.8v1.6H7V15h1.6v-1.2h1.2v-1.6H8.6V11zm9.5.3a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 2.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z';
+const fx=k=>({
+ horror:`<div class="fl"></div><i style="--x:0%;--y:-5%;--a:fogx;--t:26s;--d:0s;--o:.5;width:140%;height:55%;background:radial-gradient(closest-side,#a9c4ff55,#0000)"></i><i style="--x:-20%;--y:55%;--a:fogx;--t:34s;--d:-14s;--o:.55;width:140%;height:50%;background:radial-gradient(closest-side,#c8d6ff66,#0000)"></i>${Array.from({length:4},(_,j)=>`<i style="--x:0%;--y:${R(8,35).toFixed(0)}%;--a:fly;--t:${R(9,15).toFixed(1)}s;--d:-${R(0,12).toFixed(1)}s">${svgI(R(26,48)|0,BAT,'#05060c')}</i>`).join('')}${parts(14,'<b style="display:block;width:4px;height:4px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 10px #ff3b3b"></b>','up',8,16)}`,
+ game:`${parts(26,svgI(14,STAR,'#e8e6ff'),'tw2',2,5,0,100)}${parts(6,svgI(46,PAD,'#7b4dff'),'upw',12,20)}${parts(6,'<b style="display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#ffc72c;border:3px dashed #ffe07a;font:900 16px Inter;color:#7a4c00">$</b>','upw',10,18)}${parts(4,svgI(30,STAR,'#b8ff3b'),'upw',11,19)}`,
+ sketch:`<div class="bm"></div>${parts(30,svgI(16,STAR,'#ffd54a'),'tw2',2,4.5,0,100)}${parts(8,svgI(22,STAR,'#ff4057'),'upw',12,20)}${parts(8,svgI(18,STAR,'#ffffff'),'upw',12,20)}`,
+ tale:`${parts(34,'<b style="display:block;width:6px;height:6px;border-radius:50%;background:#ffcf5a;box-shadow:0 0 14px 4px #ffb300aa"></b>','upw',10,20)}${parts(16,'<b style="display:block;width:3px;height:3px;border-radius:50%;background:#fff3c4"></b>','tw2',2,5,0,70)}`,
+ cozy:`${parts(14,svgI(30,HEART,'#ff3f9a'),'upw',10,18)}${parts(10,svgI(26,HEART,'#c9a7ff'),'upw',11,19)}${parts(12,svgI(22,STAR,'#ffe66b'),'upw',9,17)}${parts(18,svgI(14,STAR,'#fff'),'tw2',2,4,0,100)}`
+})[k]||'';
+const shortCard=(v,dup)=>`<button class="sh" title="${esc(v[1])}" data-id="${esc(v[0])}" data-v="1"${dup?' tabindex="-1" aria-hidden="true"':''}><span><img loading="lazy" ${fb} src="${th(v[0],0)}" alt=""></span><span class="tx"><b${/[\u0980-\u09FF]/.test(v[1])?' lang="bn"':''}>${esc(v[1])}</b><em>${esc(v[2])} views</em></span></button>`;
 document.getElementById('ch').innerHTML=channels.map(c=>{const m=media[c.name],f=m.f;return `<section class="scene">
-  ${c.layers.map((l,i)=>`<svg class="l" data-s="${sp[i]}" ${V}>${l}</svg>`).join('')}
+  <div class="l bgw" data-s=".12"><div class="kb" style="background-image:url('${esc(c.bg)}')"></div></div><div class="tint" style="background:linear-gradient(90deg,${c.tint} 0%,${c.tint.slice(0,7)}88 50%,#0000 80%),linear-gradient(#0000 40%,#000b)"></div><div class="fx">${fx(c.fx)}</div>
   <div class="cap" style="background:linear-gradient(#0000,#000b 45%);padding-top:120px">
     <div class="cg"><div>
       <div class="kick">${esc(c.kick)}</div><h2>${esc(c.name)}${c.bn?` <span class="bn">${esc(c.bn)}</span>`:''}</h2><p${c.bn?' lang="bn" class="bn-p"':''}>${esc(c.text)}</p>
@@ -287,7 +295,7 @@ document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();do
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const scenes=[...document.querySelectorAll('.scene')];
 let ticking=false;
-const move=()=>{ticking=false;const h=innerHeight;for(const s of scenes){const r=s.getBoundingClientRect();if(r.bottom<0||r.top>h)continue;const d=Math.max(-h,Math.min(h,r.top+r.height/2-h/2));for(const l of s.querySelectorAll('svg.l'))l.style.transform=`translate3d(0,${(-d*l.dataset.s*.5).toFixed(1)}px,0)`;}};
+const move=()=>{ticking=false;const h=innerHeight;for(const s of scenes){const r=s.getBoundingClientRect();if(r.bottom<0||r.top>h)continue;const d=Math.max(-h,Math.min(h,r.top+r.height/2-h/2));for(const l of s.querySelectorAll('.l'))l.style.transform=`translate3d(0,${(-d*l.dataset.s*.5).toFixed(1)}px,0)`;}};
 if(!calm){addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(move)}},{passive:true});addEventListener('resize',move);move();}
 }
 </script>
