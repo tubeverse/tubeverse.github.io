@@ -256,8 +256,9 @@ const media={
  'Cozy Cuties Dance':{f:['kN6aMI80G_M','K-POP x PIKACHU · First Dance on Cozy Cuties','Most watched · 1.1K views',0],s:[
   ['_gO763zJ1VM','BOLLYWOOD PEACOCK','1.1K'],['V5dgg7rVWps','PINK DANCE','1.1K'],['k-8PbrMJ96Y','BLUE CAT DANCE','882'],['l9OZ1ZXfX5s','BALLET SWAN','718'],['eHF8jjGrUpM','ORANGE TIGER DANCE','537'],['_eTdjBj7tlk','HIP-HOP LION','214'],['Z2Hq6cYzGDw','Penguin Waddle Dance','115']]}
 };
-const th=(id,long)=>`https://i.ytimg.com/vi/${id}/${long?'hq720':'oardefault'}.jpg`;
-const fb=`onerror="this.onerror=null;this.src=this.src.replace(/\\/[a-z0-9]+\\.jpg$/,'/hqdefault.jpg')"`;
+const th=(id,long)=>`https://i.ytimg.com/vi/${id}/${long?'hq720':'oar2'}.jpg`;
+window.nx=i=>{const o=['oar2','oardefault','hqdefault'],m=i.src.match(/\/([a-z0-9]+)\.jpg$/),k=o.indexOf(m&&m[1]);const n=k<0||k>=o.length-1?null:o[k+1];if(m[1]==='hq720')i.src=i.src.replace('/hq720.jpg','/hqdefault.jpg');else if(n)i.src=i.src.replace(`/${m[1]}.jpg`,`/${n}.jpg`);else i.onerror=null};
+const fb=`onerror="nx(this)"`;
 const shortCard=(v,dup)=>`<button class="sh" data-id="${esc(v[0])}" data-v="1"${dup?' tabindex="-1" aria-hidden="true"':''}><span><img loading="lazy" ${fb} src="${th(v[0],0)}" alt=""></span><b>${esc(v[1])}</b><em>${esc(v[2])} views</em></button>`;
 document.getElementById('ch').innerHTML=channels.map(c=>{const m=media[c.name],f=m.f;return `<section class="scene">
   ${c.layers.map((l,i)=>`<svg class="l" data-s="${sp[i]}" ${V}>${l}</svg>`).join('')}
