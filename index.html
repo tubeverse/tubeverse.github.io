@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TubeVerse</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="description" content="TubeVerse: five YouTube channels in one place. Rahasya Raat Bangla horror stories, MemeLoot gaming memes, Sketch Tales USA, The Tale Corner and Cozy Cuties Dance.">
-<meta name="claude:search" content="A cinematic creator hub website for five YouTube channels: Bangla horror stories, gaming memes, stick-figure stories, twist stories and cute dance shorts. Full-screen illustrated scenes with layered parallax, a night city hero and one film-like chapter per channel. Also known as a link-in-bio site, creator landing page or cinematic one-page website.">
+<meta name="description" content="TubeVerse: six YouTube channels in one place. Rahasya Raat Bangla horror stories, MemeLoot gaming memes, Sketch Tales USA, The Tale Corner, Cozy Cuties Dance and Para Nai Bangla cartoons.">
+<meta name="claude:search" content="A cinematic creator hub website for six YouTube channels: Bangla horror stories, gaming memes, stick-figure stories, twist stories and cute dance shorts. Full-screen illustrated scenes with layered parallax, a night city hero and one film-like chapter per channel. Also known as a link-in-bio site, creator landing page or cinematic one-page website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hind+Siliguri:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -35,6 +35,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .fx i{position:absolute;display:block;left:var(--x);top:var(--y);animation:var(--a) var(--t) var(--d) infinite;opacity:0}
 @keyframes up{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-70vh) scale(1);opacity:0}}
 @keyframes upw{0%{transform:translate(0,0) rotate(-10deg);opacity:0}15%{opacity:.95}50%{transform:translate(30px,-35vh) rotate(10deg)}100%{transform:translate(-20px,-70vh) rotate(-10deg);opacity:0}}
+@keyframes rain{0%{transform:translate(0,0) rotate(8deg);opacity:.7}100%{transform:translate(-16vh,125vh) rotate(8deg);opacity:.5}}
 @keyframes tw2{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
 @keyframes fly{0%{transform:translateX(-20vw) translateY(0);opacity:1}50%{transform:translateX(60vw) translateY(-6vh)}100%{transform:translateX(130vw) translateY(4vh);opacity:1}}
 @keyframes fogx{0%{transform:translateX(-30%);opacity:0}20%,80%{opacity:var(--o,.35)}100%{transform:translateX(30%);opacity:0}}
@@ -151,7 +152,7 @@ dialog .x{min-height:44px;padding:0 18px;font:700 15px Inter,sans-serif;backgrou
 <body>
 <nav><a class="logo" href="#top">TUBE<b>VERSE</b></a><div><a href="#ch">Channels</a><a href="#about">About</a><a href="#contact">Work with me</a></div></nav>
 
-<!-- HERO: all five channels in one collage -->
+<!-- HERO: all six channels in one collage -->
 <section class="scene hero" id="top">
   <div class="l panes" data-s=".1" aria-hidden="true">
     <div class="pane" style="--i:0"><div style="background-image:url('rahasyaraat.jpg');background-position:22% 40%"></div></div>
@@ -159,19 +160,20 @@ dialog .x{min-height:44px;padding:0 18px;font:700 15px Inter,sans-serif;backgrou
     <div class="pane" style="--i:2"><div style="background-image:url('sketchtalesusa.jpg');background-position:18% 40%"></div></div>
     <div class="pane" style="--i:3"><div style="background-image:url('talecorner.jpg');background-position:14% 45%"></div></div>
     <div class="pane" style="--i:4"><div style="background-image:url('cozycuties.jpg');background-position:84% 50%"></div></div>
+    <div class="pane" style="--i:5"><div style="background-image:url('paranai.jpg');background-position:88% 50%"></div></div>
   </div>
   <div class="tint" style="background:radial-gradient(ellipse 70% 75% at 35% 62%,#071a1ff2 0%,#071a1fc0 45%,#071a1f40 80%),linear-gradient(#071a1f99,#0000 25%,#0000 70%,#071a1f)"></div>
   <div class="fx" id="herofx"></div>
   <div class="cap">
-    <div class="kick">Five channels · one home</div>
+    <div class="kick">Six channels · one home</div>
     <h1>Horror. Memes.<br>Stories. Dance.</h1>
-    <p>Bangla ghost stories, gaming fails, stick-figure tales, twist endings and cute dances. Five YouTube channels, one place. Scroll down and pick yours.</p>
+    <p>Bangla ghost stories, gaming fails, stick-figure tales, twist endings, cute dances and Bangla cartoons. Six YouTube channels, one place. Scroll down and pick yours.</p>
     <div class="btns"><a class="btn" href="#ch">Watch the channels</a><a class="btn ghost" href="#contact">Work with me</a></div>
-    <div class="chips"><a href="#c0" style="--c:#ff3b3b"><img src="av-rahasyaraat.jpg" alt="">Rahasya Raat</a><a href="#c1" style="--c:#ffc72c"><img src="av-memeloot.jpg" alt="">MemeLoot</a><a href="#c2" style="--c:#4da3ff"><img src="av-sketchtalesusa.jpg" alt="">Sketch Tales USA</a><a href="#c3" style="--c:#e8b04a"><img src="av-talecorner.jpg" alt="">The Tale Corner</a><a href="#c4" style="--c:#ff5fae"><img src="av-cozycuties.jpg" alt="">Cozy Cuties</a></div>
+    <div class="chips"><a href="#c0" style="--c:#ff3b3b"><img src="av-rahasyaraat.jpg" alt="">Rahasya Raat</a><a href="#c1" style="--c:#ffc72c"><img src="av-memeloot.jpg" alt="">MemeLoot</a><a href="#c2" style="--c:#4da3ff"><img src="av-sketchtalesusa.jpg" alt="">Sketch Tales USA</a><a href="#c3" style="--c:#e8b04a"><img src="av-talecorner.jpg" alt="">The Tale Corner</a><a href="#c4" style="--c:#ff5fae"><img src="av-cozycuties.jpg" alt="">Cozy Cuties</a><a href="#c5" style="--c:#ffd21f"><img src="av-paranai.jpg" alt="">Para Nai</a></div>
   </div>
 </section>
 
-<div class="marq" aria-hidden="true"><span>RAHASYA RAAT · MEMELOOT · SKETCH TALES USA · THE TALE CORNER · COZY CUTIES DANCE · </span><span>RAHASYA RAAT · MEMELOOT · SKETCH TALES USA · THE TALE CORNER · COZY CUTIES DANCE · </span></div>
+<div class="marq" aria-hidden="true"><span>RAHASYA RAAT · MEMELOOT · SKETCH TALES USA · THE TALE CORNER · COZY CUTIES DANCE · PARA NAI · </span><span>RAHASYA RAAT · MEMELOOT · SKETCH TALES USA · THE TALE CORNER · COZY CUTIES DANCE · PARA NAI · </span></div>
 
 <div id="ch"></div>
 
@@ -184,7 +186,7 @@ dialog .x{min-height:44px;padding:0 18px;font:700 15px Inter,sans-serif;backgrou
   </div>
   <div>
     <div class="stats">
-      <div><b>5</b><span>channels</span></div>
+      <div><b>6</b><span>channels</span></div>
       <div><b>2</b><span>languages: Bangla and English</span></div>
       <div><b>Daily</b><span>new videos</span></div>
     </div>
@@ -233,7 +235,10 @@ const channels=[
   links:{youtube:'https://www.youtube.com/@TaleCornerOfficial'}},
  {name:'Cozy Cuties Dance',bg:'cozycuties.jpg',fx:'cozy',tint:'#4a0f2ecc',handle:'@cozycutiesdance',kick:'Chapter 5 · Cute dance shorts',
   text:'Cozy fits, cute dances. A new dance and a new look every day, from K-pop to Bollywood moves.',
-  links:{youtube:'https://www.youtube.com/@cozycutiesdance'}}
+  links:{youtube:'https://www.youtube.com/@cozycutiesdance'}},
+ {name:'Para Nai',bg:'paranai.jpg',fx:'rain',tint:'#07103acc',bn:'প্যারা নাই',handle:'@ParaNai2D',kick:'Chapter 6 · বাংলা কার্টুন · Bangla 2D cartoons',
+  text:'জীবনে প্যারা আছে, এখানে নাই! প্রতিদিনের গল্প, বাংলা কার্টুনে। ছোট ছোট শিক্ষামূলক গল্প আর মজার তথ্য।',
+  links:{youtube:'https://www.youtube.com/@ParaNai2D'}}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sp=['.05','.18','.36'];
@@ -248,7 +253,8 @@ const media={
  'The Tale Corner':{f:['Ed8SlJ1lIHU','I Relived the Same Train Crash 100 Times','Latest story · 5:05',1],s:[
   ['QK7TjwHAO0g','My Mirror Shows Me Tomorrow… Then It Showed Me Crying','1.4K'],['Zt_R3ePSD-o','My Alarm Rings 5 Minutes Early Every Day... Until It Saved My Life','1.3K'],['FGd_7hvzgdA','He Left Home FOREVER! Came Back in 3 Minutes','1.3K'],['twf9ynHIGQ4','My Taxi Driver Knew My Name… I Never Told Him','1.3K'],['VDoi6_Sy8OU','He Wished to Be Taller. His HAIR Grew Instead!','1.3K'],['31aQPvGnvD0','"I’m On My Way" (Me, Still in Bed)','762'],['qQiCGe7jZkE','A Wrong Number Saved My Life…','625']]},
  'Cozy Cuties Dance':{f:['kN6aMI80G_M','K-POP x PIKACHU · First Dance on Cozy Cuties','Most watched · 1.1K views',0],s:[
-  ['_gO763zJ1VM','BOLLYWOOD PEACOCK','1.1K'],['V5dgg7rVWps','PINK DANCE','1.1K'],['k-8PbrMJ96Y','BLUE CAT DANCE','882'],['l9OZ1ZXfX5s','BALLET SWAN','718'],['eHF8jjGrUpM','ORANGE TIGER DANCE','537'],['_eTdjBj7tlk','HIP-HOP LION','214'],['Z2Hq6cYzGDw','Penguin Waddle Dance','115']]}
+  ['_gO763zJ1VM','BOLLYWOOD PEACOCK','1.1K'],['V5dgg7rVWps','PINK DANCE','1.1K'],['k-8PbrMJ96Y','BLUE CAT DANCE','882'],['l9OZ1ZXfX5s','BALLET SWAN','718'],['eHF8jjGrUpM','ORANGE TIGER DANCE','537'],['_eTdjBj7tlk','HIP-HOP LION','214'],['Z2Hq6cYzGDw','Penguin Waddle Dance','115']]},
+ 'Para Nai':{f:['Y0wATDVG4Fc','চা পনেরো ট্যাকা?! 😂 কাপ ভাড়া আলাদা!','First Short · 2.1K views',0],s:[]}
 };
 const th=(id,long)=>`https://i.ytimg.com/vi/${id}/${long?'hq720':'oar2'}.jpg`;
 window.nx=i=>{const o=['oar2','oardefault','hqdefault'],m=i.src.match(/\/([a-z0-9]+)\.jpg$/),k=o.indexOf(m&&m[1]);const n=k<0||k>=o.length-1?null:o[k+1];if(m[1]==='hq720')i.src=i.src.replace('/hq720.jpg','/hqdefault.jpg');else if(n)i.src=i.src.replace(`/${m[1]}.jpg`,`/${n}.jpg`);else i.onerror=null};
@@ -267,19 +273,21 @@ const fx=k=>({
  sketch:`<div class="bm"></div>${parts(30,svgI(16,STAR,'#ffd54a'),'tw2',2,4.5,0,100)}${parts(8,svgI(22,STAR,'#ff4057'),'upw',12,20)}${parts(8,svgI(18,STAR,'#ffffff'),'upw',12,20)}`,
  tale:`${parts(34,'<b style="display:block;width:6px;height:6px;border-radius:50%;background:#ffcf5a;box-shadow:0 0 14px 4px #ffb300aa"></b>','upw',10,20)}${parts(16,'<b style="display:block;width:3px;height:3px;border-radius:50%;background:#fff3c4"></b>','tw2',2,5,0,70)}`,
  cozy:`${parts(14,svgI(30,HEART,'#ff3f9a'),'upw',10,18)}${parts(10,svgI(26,HEART,'#c9a7ff'),'upw',11,19)}${parts(12,svgI(22,STAR,'#ffe66b'),'upw',9,17)}${parts(18,svgI(14,STAR,'#fff'),'tw2',2,4,0,100)}`
+,
+ rain:`${parts(60,'<b style="display:block;width:2px;height:70px;border-radius:2px;background:linear-gradient(#0000,#b9d4ff)"></b>','rain',.7,1.5,-15,-10)}${parts(10,'<b style="display:block;width:46px;height:46px;border-radius:50%;background:radial-gradient(#fff5,#0000 70%)"></b>','upw',9,16)}${parts(7,'<b style="font:28px/1 sans-serif">😂</b>','upw',11,19)}${parts(6,'<b style="font:28px/1 sans-serif">☕</b>','upw',11,19)}`
 })[k]||'';
 {const h=document.getElementById('herofx');if(h)h.innerHTML=`${parts(5,svgI(34,BAT,'#05060c'),'upw',12,20)}${parts(6,svgI(36,PAD,'#7b4dff'),'upw',12,20)}${parts(8,svgI(24,HEART,'#ff3f9a'),'upw',10,18)}${parts(14,'<b style="display:block;width:6px;height:6px;border-radius:50%;background:#ffcf5a;box-shadow:0 0 14px 4px #ffb300aa"></b>','upw',10,20)}${parts(24,svgI(12,STAR,'#fff'),'tw2',2,5,0,100)}`;
 document.querySelectorAll('.chips a').forEach((a,i)=>a.style.setProperty('--n',i))}
 const shortCard=(v,dup)=>`<button class="sh" title="${esc(v[1])}" data-id="${esc(v[0])}" data-v="1"${dup?' tabindex="-1" aria-hidden="true"':''}><span><img loading="lazy" ${fb} src="${th(v[0],0)}" alt=""></span><span class="tx"><b${/[\u0980-\u09FF]/.test(v[1])?' lang="bn"':''}>${esc(v[1])}</b><em>${esc(v[2])} views</em></span></button>`;
 document.getElementById('ch').innerHTML=channels.map((c,i)=>{const m=media[c.name],f=m.f;return `<section class="scene" id="c${i}">
-  <div class="l bgw" data-s=".12"><div class="kb" style="background-image:url('${esc(c.bg)}')"></div></div><div class="tint" style="background:linear-gradient(90deg,${c.tint} 0%,${c.tint.slice(0,7)}88 50%,#0000 80%),linear-gradient(#0000 40%,#000b)"></div><div class="fx">${fx(c.fx)}</div>
-  <div class="cap" style="background:linear-gradient(#0000,#000b 45%);padding-top:120px">
+  <div class="l bgw" data-s=".12"><div class="kb" style="background-image:url('${esc(c.bg)}')"></div></div><div class="tint" style="background:linear-gradient(90deg,${c.tint} 0%,${c.tint.slice(0,7)}88 50%,#0000 80%),linear-gradient(#0000 25%,#000b 70%,#000d)"></div><div class="fx">${fx(c.fx)}</div>
+  <div class="cap" style="padding-top:120px">
     <div class="cg"><div>
       <div class="kick">${esc(c.kick)}</div><h2>${esc(c.name)}${c.bn?` <span class="bn">${esc(c.bn)}</span>`:''}</h2><p${c.bn?' lang="bn" class="bn-p"':''}>${esc(c.text)}</p>
       <div class="row"><a class="btn" href="${esc(c.links.youtube)}" target="_blank" rel="noopener">${icons.youtube}Subscribe ${esc(c.handle)}</a>${Object.keys(names).filter(k=>k!=='youtube'&&c.links[k]).map(k=>`<a class="ico" href="${esc(c.links[k])}" target="_blank" rel="noopener" aria-label="${esc(c.name)} on ${names[k]}">${icons[k]}</a>`).join('')}</div>
     </div>
     <button class="feat${f[3]?'':' v'}" data-id="${esc(f[0])}" data-v="${f[3]?0:1}" aria-label="Play: ${esc(f[1])}"><img ${fb} src="${th(f[0],f[3])}" alt=""><span class="pl"><i></i></span><span class="ft"><small>${esc(f[2])}</small>${esc(f[1])}</span></button></div>
-    <div class="strip"><div class="track" style="--d:${m.s.length*6}s">${m.s.map(v=>shortCard(v)).join('')}${m.s.map(v=>shortCard(v,1)).join('')}</div></div>
+    ${m.s.length?`<div class="strip"><div class="track" style="--d:${m.s.length*6}s">${m.s.map(v=>shortCard(v)).join('')}${m.s.map(v=>shortCard(v,1)).join('')}</div></div>`:''}
   </div></section>`}).join('');
 // Video player: opens the clicked video in a pop-up.
 const dlg=document.getElementById('player'),fr=dlg.querySelector('.fr'),yt=dlg.querySelector('#ytlink');
